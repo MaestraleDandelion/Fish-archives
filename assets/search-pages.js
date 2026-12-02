@@ -41,5 +41,6 @@ window.$docsify.search = Object.assign({}, window.$docsify.search, {
     '/思考/2026-11-21_示例思考',
     '/思考/2026-11-23_会到来吗',
     '/思考/2026-11-23_大地会回应你',
+    '/assets/closure/NOTICE',
   ]
 });
