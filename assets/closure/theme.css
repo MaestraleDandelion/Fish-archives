@@ -1,0 +1,302 @@
+/* body.webp 与 objects.webp 来自可露希尔 Spine 模型的同一帧。
+   模型与贴图版权归上海鹰角网络所有。来源与声明：
+   https://github.com/OndoP3901/Closure-Codex/blob/bd79643d2452e17acd9ed3f13c1e58cafa3d8b40/shared/companion/upstream/NOTICE.md */
+:root {
+  --night: #151930;
+  --panel: #232949;
+  --ice: #83e1f2;
+  --iris: #5246a2;
+  --pink: #f797bd;
+  --paper: #fcfcff;
+  --ink: #282c43;
+  --rule: #daddeb;
+  --theme-color: var(--iris);
+}
+
+body { background: var(--paper); color: var(--ink); }
+::selection { color: #202039; background: #bdddfc; }
+:focus-visible { outline: 3px solid #2984a2; outline-offset: 2px; }
+
+/* 目录和搜索共用同一个侧栏，在手机对话框中也沿用这组颜色。 */
+.sidebar, #reader-dialog {
+  background: var(--night);
+  color: #edefff;
+  scrollbar-color: #565d87 var(--night);
+}
+.sidebar { border-right-color: #333955; }
+.sidebar > .app-name {
+  margin: 0 14px 20px;
+  padding: 14px 8px 18px;
+  border-bottom: 1px solid #363c5a;
+  color: #f2f4ff;
+  text-align: left;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.sidebar > .app-name a::before {
+  content: "";
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  margin-right: .65em;
+  border: 2px solid var(--ice);
+  border-radius: 3px;
+  transform: rotate(-12deg);
+  box-shadow: 3px 3px 0 #8476db;
+}
+.sidebar .sidebar-nav { padding-right: 12px; }
+.sidebar .sidebar-nav > ul { margin-left: 12px; }
+.sidebar .sidebar-nav li > p { color: #a8b7df; }
+.sidebar .sidebar-nav li > p > strong { padding-left: 10px; font-size: .88rem; letter-spacing: .09em; }
+.sidebar .sidebar-nav a { padding: 2px 9px; border-radius: 5px; color: #d4d9ef; }
+.sidebar .sidebar-nav a:hover { color: white; background: #292e50; text-decoration: underline; }
+.sidebar .sidebar-nav .active > a {
+  color: #c2f7ff;
+  background: #333858;
+  border-right: 0;
+  box-shadow: inset 3px 0 var(--ice);
+  font-weight: 650;
+}
+.sidebar-toggle { width: 250px; background: #191d35f5; }
+.sidebar-toggle span { background: var(--ice); }
+body.close .sidebar-toggle { background: var(--panel); border-radius: 0 6px 0 0; }
+.sidebar :focus-visible, #reader-dialog :focus-visible { outline-color: var(--ice); }
+
+.sidebar .search { padding: 10px 12px; border-bottom: 0; margin-bottom: 4px; }
+.sidebar .search .input-wrap {
+  border: 1px solid #5f688b;
+  border-radius: 7px;
+  background: #242943;
+}
+.sidebar .search .input-wrap:focus-within { border-color: var(--ice); box-shadow: 0 0 0 2px #83e1f233; }
+.sidebar .search input, .sidebar .search input:focus {
+  color: #f6f6ff;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.sidebar .search input::placeholder { color: #bac2dc; }
+.sidebar .search .clear-button svg { fill: #c6cced; }
+.sidebar .search .matching-post { border-bottom: 1px solid #424866; }
+.sidebar .matching-post a { display: block; padding: 5px 4px; }
+.sidebar .matching-post a:hover { background: #232944; }
+.sidebar .matching-post h2 { color: #e1e4ff; line-height: 1.45; }
+.sidebar .matching-post p { color: #bec7df; line-height: 1.65; }
+.sidebar .search .search-keyword {
+  color: #a4efff;
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 首页标题上的折角呼应角色身边方形小物的轮廓。 */
+#whale-archive > h1 {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 clamp(24px, 3vw, 38px);
+  padding: clamp(22px, 3vw, 36px) clamp(20px, 3vw, 38px);
+  border-radius: 12px;
+  color: #f6f6ff;
+  background: linear-gradient(110deg, #1b1e3a 17%, #303260 64%, #484781);
+  box-shadow: inset 0 -2px #8880c8;
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.35;
+  letter-spacing: .04em;
+}
+#whale-archive > h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 34%;
+  background: radial-gradient(circle, #d6dcff62 1px, transparent 1.4px) right top / 12px 12px;
+  mask-image: linear-gradient(105deg, transparent, #000 92%);
+}
+#whale-archive > h1::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(80px, 15vw, 200px);
+  aspect-ratio: 1;
+  top: -64%;
+  right: 9%;
+  transform: rotate(-34deg);
+  border: 2px solid #9aa7f4;
+  border-bottom: 5px solid #92dfef;
+  border-radius: 23%;
+  background: linear-gradient(30deg, #535495, #343b663b);
+  box-shadow: 9px 9px #292d56, 10px 11px #b898d9, 25px 25px 0 6px #62649162;
+}
+#whale-archive .columns h2 {
+  margin: 0 0 .85em;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  color: #262845;
+  font-size: 1.25rem;
+}
+#whale-archive .columns h2::before {
+  content: "";
+  width: 7px;
+  height: 17px;
+  border-radius: 1px;
+  background: linear-gradient(0deg, #6562ad 50%, #8ddbeb 50%);
+  transform: skew(-12deg);
+}
+#whale-archive .rows > p { margin: 0 0 5px; font-variant-numeric: tabular-nums; }
+#whale-archive .rows > p strong { color: #60647d; font-size: .88rem; }
+#whale-archive .rows ul { padding: 0; margin-bottom: 20px; list-style: none; }
+#whale-archive .rows li { padding: 7px 0; border-bottom: 1px solid var(--rule); }
+#whale-archive .rows li a { color: #483e8a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#whale-archive .details { margin-top: 2px; color: #60657b; font-size: .875rem; }
+#whale-archive .type { padding: 2px 6px; color: #53468c; background: #edeafa; border-radius: 4px; }
+
+#whale-archive .sea {
+  padding: clamp(16px, 2vw, 24px);
+  color: #f5f6ff;
+  border: 1px solid #4a5279;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 92% 64%, #41416d 0%, transparent 58%), linear-gradient(145deg, #212640, #1d223e 66%, #292d51);
+  box-shadow: 0 5px 16px #21234218;
+}
+#whale-archive .category { margin: 0; color: #9de6f3; font-size: .875rem; font-weight: 650; }
+#whale-archive .pick > p:nth-child(2) { margin: .4em 0; }
+#whale-archive .pick strong { color: white; font-size: 1.23rem; }
+#whale-archive .pick blockquote { margin: .7em 0 0; border-left: 2px solid #a399da; background: none; color: #e2e4f4; }
+#whale-archive .pick blockquote p { margin: 0; }
+#whale-archive .water {
+  --actor-height: clamp(185px, 17vw, 235px);
+  height: auto;
+  min-height: var(--actor-height);
+  margin: 14px 0;
+  pointer-events: auto;
+}
+#whale-archive .water::after { content: none; }
+closure-companion { display: block; }
+.closure-actor {
+  box-sizing: border-box;
+  display: block;
+  width: min(100%, calc(var(--actor-height) * 1.29));
+  height: var(--actor-height);
+  margin: 0 auto;
+  padding: 4px 0;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: url("body.webp") center / auto calc(100% - 10px) no-repeat,
+    url("objects.webp") center / auto calc(100% - 10px) no-repeat,
+    radial-gradient(ellipse 37% 4% at 50% 94%, #101529ad, transparent),
+    radial-gradient(ellipse at center, #7186c750, transparent 72%);
+}
+.closure-actor.playing {
+  background: radial-gradient(ellipse 37% 4% at 50% 94%, #101529ad, transparent),
+    radial-gradient(ellipse at center, #7186c750, transparent 72%);
+}
+.closure-actor canvas { display: block; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
+.closure-actor.playing canvas { visibility: visible; }
+.closure-actor:focus-visible { outline: 2px solid var(--ice); }
+.closure-bubble:not(:empty) {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  max-width: min(100%, 30em);
+  margin: 9px auto 0;
+  padding: .55em .85em;
+  border: 1px solid #b8c6ef;
+  border-radius: 9px;
+  background: #eff3ff;
+  color: #242640;
+  font-size: .9375rem;
+  line-height: 1.6;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.closure-bubble:not(:empty)::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: -6px;
+  left: calc(50% - 5px);
+  border: solid #b8c6ef;
+  border-width: 1px 0 0 1px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+#whale-archive .card-actions { padding-top: 14px; border-color: #525775; }
+#whale-archive .readpick, #whale-archive .another {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .3em .9em;
+  border: 1px solid #727b9f;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+#whale-archive .readpick { color: #1a2a42; background: #a8e7ee; border-color: #bceff4; }
+#whale-archive .readpick[hidden] { display: none; }
+#whale-archive .another { color: #e4e2ff; background: #343957; }
+#whale-archive .readpick:hover { background: #cbf6fc; }
+#whale-archive .another:hover { background: #464b70; }
+#whale-archive .card-actions :focus-visible { outline-color: var(--pink); }
+
+/* 正文的字号、行距和阅读宽度由原站控制。 */
+.markdown-section { color: var(--ink); }
+.markdown-section :is(h1, h2, h3, h4, strong), .markdown-section .anchor span { color: #2c2c4c; }
+.markdown-section:not(.archive-home-page) > h1 {
+  padding-bottom: .55em;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(90deg, #675eaf 30px, #9adce5 30px 51px, #e69abb 51px) left bottom / 60px 3px no-repeat;
+}
+.markdown-section:not(.archive-home-page) h2 .anchor span { color: #484378; }
+.markdown-section a { color: var(--iris); text-underline-offset: 3px; }
+.markdown-section a:hover { color: #126a85; }
+.markdown-section blockquote {
+  padding: .35em 1em;
+  border-left: 3px solid #8377be;
+  border-radius: 0 6px 6px 0;
+  background: #f1eff9;
+  color: #444760;
+}
+.markdown-section blockquote > :first-child { margin-top: .3em; }
+.markdown-section blockquote > :last-child { margin-bottom: .3em; }
+.markdown-section hr { border: 0; height: 1px; background: var(--rule); }
+.markdown-section code { background: #edecf6; color: #51477e; }
+.markdown-section pre, .markdown-section pre > code { background: #f2f2f9; color: #343752; }
+.markdown-section th, .markdown-section td { border-color: var(--rule); }
+.markdown-section tr:nth-child(2n) { background: #f3f3fa; }
+
+@media (max-width: 768px), (pointer: coarse) and (max-width: 1000px) and (max-height: 550px) {
+  #whale-archive > h1 { margin-bottom: 22px; }
+  #whale-archive .water { --actor-height: clamp(174px, 49vw, 220px); }
+  #whale-archive .card-actions, #whale-archive .card-actions > * {
+    scroll-margin-block-end: calc(var(--reader-dock) + 12px);
+  }
+  .archive-more { background: #f0edfa; color: #493f80; border-color: #c9c2df; }
+  .reader-bar {
+    background: var(--night);
+    border-color: #545d84;
+    box-shadow: 0 -3px 12px #2223411a;
+  }
+  .reader-bar button, .reader-close {
+    background: #2c314d;
+    color: #eef0ff;
+    border-color: #67718f;
+    font-weight: 600;
+  }
+  .reader-bar [data-panel="search"] { background: #aecfe9; color: #232c4b; border-color: #c6e4f6; }
+  #reader-dialog { background: var(--night); color: #eef0ff; }
+  #reader-dialog header { padding-block: 8px; border-color: #515879; }
+  #reader-dialog header strong { color: #dce8ff; }
+  #reader-dialog .input-wrap { background: #242943; border: 1px solid #7985ab; }
+  #reader-dialog .input-wrap:focus-within { border-color: var(--ice); }
+  #reader-dialog .hit-source { color: #a6dce9; }
+  #reader-dialog .sidebar-nav { padding-top: 6px; }
+  #reader-dialog .sidebar-nav > ul { margin-left: 0; }
+  .reader-bar :focus-visible { outline-color: var(--ice); }
+}

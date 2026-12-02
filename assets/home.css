@@ -10,11 +10,5 @@
 #whale-archive .another { font: inherit; color: var(--theme-color); background: transparent; border: 0; padding: .2em; cursor: pointer; }
 #whale-archive .another:hover { text-decoration: underline; }
 #whale-archive .water{position:relative;height:clamp(105px,13vw,150px);pointer-events:none}
-#whale-archive .water::after{content:"";position:absolute;inset:59% -35px 0;z-index:-1;border-top:1px solid #fff8;border-radius:65% 40% 0 0;transform:rotate(-4deg)}
-#whale-archive .whale{position:absolute;width:80%;height:100%;left:8%;bottom:0;overflow:visible;animation:archive-swim var(--lap,16s) ease-in-out infinite}
-#whale-archive .flipper{transform-origin:250px 92px;animation:archive-fin 5.6s ease-in-out infinite}
-@keyframes archive-swim{0%,100%{transform:translate(-8%,4px) rotate(-2deg)}50%{transform:translate(9%,-6px) rotate(1.5deg)}}
-@keyframes archive-fin{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){#whale-archive .whale,#whale-archive .flipper{animation:none}}
 
 @media (max-width: 768px) { #whale-archive .columns { grid-template-columns: 1fr; } }
