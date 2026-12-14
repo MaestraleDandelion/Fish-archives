@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="16" height="16">
+<title>鱼鱼档案库 · 翻开档案</title>
+<rect width="64" height="64" rx="14" fill="#102f4d"/>
+<path fill="#b89ce0" d="M8 27V9L15 14H22L29 9V31Q22 27 8 27Z"/>
+<path fill="#e4d7f1" d="M33 26V20H38L46 8V14L55 8L53 17L59 16L55 22L57 27L36 30V26Z"/>
+<g fill="#102f4d"><circle cx="14" cy="21" r="2.1"/><circle cx="23" cy="21" r="2.1"/><circle cx="45" cy="21" r="2.1"/></g>
+<path fill="#fffaf1" d="M5 32Q11 32 13 33Q18 42 30 47V56Q17 49 5 48ZM59 32Q53 32 51 33Q46 42 34 47V56Q47 49 59 48Z"/>
+<path fill="#74d8eb" d="M16 31Q26 31 32 36Q38 31 48 31Q46 38 32 45Q18 38 16 31Z"/>
+</svg>

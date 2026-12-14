@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+<title>鱼鱼档案库 · 翻开档案</title>
+<rect width="64" height="64" rx="15" fill="#102f4d"/>
+<g transform="translate(.35 -.55) rotate(8 19 22)">
+ <path fill="#b79adc" d="M8 23L8 11Q8 9 9.6 10L16 14Q20 13 23 14L29 10Q30.5 9 30.5 11V23Q30.5 27 28 30Q17 28 10 29Q8 27 8 23Z"/>
+ <path fill="#f6dcca" d="M10.5 13.8L14.2 16.3L10.5 18.5ZM28 13.8L24.4 16.3L28 18.5Z"/>
+ <g fill="#102f4d"><ellipse cx="16" cy="22.8" rx="1.55" ry="1.95"/><ellipse cx="24.5" cy="22.8" rx="1.55" ry="1.95"/><path d="M18.7 25.3h3.2l-1.6 1.8Z"/></g>
+</g>
+<path fill="#a99ac8" d="M40 16Q44 13 44 8Q47 11 45 16L52 15Q55 13 57 15L54 19Q57 19 59 21L55 23L58 27L48 27Z"/>
+<path fill="#e0d1ed" d="M33 23Q33 21 35 21L38 21Q40 14 46 14C53 14 55 20 54 27Q48 27 43 28H37Q33 28 33 23Z"/>
+<path fill="#bba6d6" d="M44 16Q51 13 53 7Q54 15 48 18Z"/>
+<circle cx="43.4" cy="21.8" r="1.9" fill="#102f4d"/>
+<circle cx="35.5" cy="23.6" r=".83" fill="#504366"/>
+<path fill="#fffaf1" d="M6 31Q20 31 30.6 39V55Q19 48 6 47ZM58 31Q44 31 33.4 39V55Q45 48 58 47Z"/>
+<path fill="#74d8eb" stroke="#102f4d" stroke-width="2.4" stroke-linejoin="round" d="M32 51C30 39 17 45 13 29Q24 29 32 35Q40 29 51 29C47 45 34 39 32 51Z"/>
+</svg>

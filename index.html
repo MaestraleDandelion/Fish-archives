@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>鱼鱼档案库</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/deep/favicon.svg">
+  <meta name="theme-color" content="#0a223b">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
@@ -102,10 +104,11 @@
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/mobile.css">
   <link rel="stylesheet" href="assets/closure/theme.css">
+  <link rel="stylesheet" href="assets/deep/archive.css">
   <script type="module" src="assets/closure/companion.js"></script>
 </head>
 <body>
-  <div id="app">载入中…</div>
+  <div id="app"><div class="opening" role="status">正在打开鱼鱼档案库…</div></div>
 
   <script>
     window.$docsify = {
@@ -142,14 +145,20 @@
 
 <template id="archive-home">
   <div id="whale-archive">
-    <h1>鱼鱼档案库</h1>
+    <header class="panorama">
+      <div class="mast">
+        <h1>鱼鱼档案库</h1>
+        <p>读过的故事，写下的念头。</p>
+      </div>
+      <img class="studio" src="assets/deep/studio.svg" width="456" height="200" alt="蓝鲸背上，紫猫捧着书讨论，浅丁香色的小龙在电脑前写代码。">
+    </header>
     <div class="columns">
-      <section><h2>最近更新</h2><div class="rows" id="archive-rows"></div></section>
-      <section><h2>随机翻一条</h2>
+      <section class="log"><h2>最近更新</h2><div class="rows" id="archive-rows"></div></section>
+      <section class="discover"><h2>随机翻一条</h2>
         <div class="sea">
           <div class="pick" aria-live="polite"><p class="category"></p><p><strong></strong></p><blockquote><p></p></blockquote></div>
           <div class="water"><closure-companion></closure-companion></div>
-          <div class="card-actions"><a class="readpick">读这一条 ↗</a><button type="button" class="another">换一条 ↻</button></div>
+          <div class="card-actions"><a class="readpick">读这一条</a><button type="button" class="another">换一条</button></div>
         </div>
       </section>
     </div>
@@ -167,6 +176,7 @@
     </dialog>
   </template>
   <script src="assets/mobile.js"></script>
+  <script src="assets/deep/archive.js"></script>
   <script src="assets/docsify.min.js"></script>
   <script src="assets/search.min.js"></script>
 </body>
