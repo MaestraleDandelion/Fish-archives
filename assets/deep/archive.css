@@ -84,15 +84,6 @@ body:not(.close) .sidebar-toggle:after { content:"收起侧栏"; position:absolu
 #whale-archive .pick blockquote { border:0; padding:0; margin:0; color:#d2e5ef; font-size:15px }
 #whale-archive .pick blockquote p { font-weight:400; line-height:1.85 }
 #whale-archive .water { --actor-height:clamp(156px,13.6vw,200px); margin:8px 0 16px }
-#whale-archive .water::before {
-  content:""; pointer-events:none; position:absolute; inset:0 -16px; z-index:-1;
-  background:radial-gradient(ellipse 33% 7% at 50% 94%,transparent 94%,#82e8fb69 98%,transparent),
-  radial-gradient(ellipse 44% 10% at 50% 94%,transparent 96%,#82e8fb40 98%,transparent),
-  radial-gradient(circle at 12% 46%,#8dd8e6 1px,transparent 2px),
-  radial-gradient(circle at 88% 68%,transparent 3px,#7fc2cc80 4px,transparent 5px),
-  radial-gradient(circle at 80% 24%,#d1fcff 1px,transparent 2px),
-  radial-gradient(circle at 18% 76%,transparent 4px,#88f1f080 5px,transparent 6px)
-}
 #whale-archive .card-actions { border-top:1px solid #50809580; padding-top:18px; gap:12px }
 #whale-archive .card-actions > * { flex:1; font-size:15px; gap:10px; justify-content:center; padding:8px 5px; border-radius:9px; line-height:1.4 }
 #whale-archive .readpick { color:#0a3146; background:#a1e6e7; border-color:#a1e6e7 }
@@ -202,7 +193,6 @@ main { min-height:100vh; height:auto; overflow-x:clip }
 .sidebar .app-name a, .sidebar .app-name a:hover { text-decoration:none!important }
 .sidebar .sidebar-nav .start .active a { box-shadow:none; background:#154360 }
 .sidebar .sidebar-nav .start .active .glyph { color:var(--ice) }
-#whale-archive .water::before { inset:0 -16px -8px; background-position:center -5px; background-repeat:no-repeat }
 @media (min-width:769px) and (min-height:680px) {
   .discover { align-self:start; position:sticky; top:20px }
 }

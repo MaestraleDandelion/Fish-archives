@@ -1,0 +1,70 @@
+:host {
+  display:block;
+  --hair:#ffedd3;
+  --ink:#092b4a;
+  color:#d1e6ee;
+  line-height:1.4;
+}
+.stage {
+  display:block;
+  width:100%;
+  height:var(--actor-height, 300px);
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:0;
+  border-radius:12px;
+  touch-action:manipulation;
+}
+.stage svg { display:block; width:100%; height:100%; overflow:visible }
+.stage:focus-visible { outline:2px solid #a7fefa; outline-offset:2px }
+.message:not(:empty) {
+  margin:6px auto 2px;
+  padding:7px 12px;
+  border-radius:13px;
+  width:fit-content;
+  background:#e6f7fb;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.55;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+/* 原点使用画布上的关节位置。造型只替换静态图层，头、身体和书不重建。 */
+.float { animation:drift 5.6s ease-in-out infinite; transform-origin:375px 345px }
+.tail { animation:sway 5.6s ease-in-out -.75s infinite; transform-origin:590px 310px }
+.fin { animation:sway 5.6s ease-in-out -2s infinite reverse; transform-origin:307px 340px }
+.ripple { animation:ripple 5.6s ease-in-out infinite; transform-origin:345px 465px }
+.breath { animation:breathe 3.9s ease-in-out infinite; transform-origin:251px 250px }
+.head { animation:tilt 6.7s ease-in-out infinite; transform-origin:251px 180px }
+.hat-tail { animation:wag 4.4s ease-in-out infinite; transform-origin:314px 85px }
+.leg-left { animation:sway 3.6s ease-in-out infinite alternate; transform-origin:216px 258px }
+.leg-right { animation:sway 3.6s ease-in-out -2.6s infinite alternate; transform-origin:258px 264px }
+.eyes,.whale-eye,.cat-eyes { transform-box:fill-box; transform-origin:center; animation:blink 5.4s ease-in-out infinite }
+.whale-eye { animation-duration:8s; animation-delay:-3s }
+.cat-eyes { animation-duration:6.1s; animation-delay:-1s }
+.cat-head { animation:tilt 5s ease-in-out -2.4s infinite; transform-origin:161px 221px }
+.cat-tail { animation:wag 3.1s ease-in-out infinite; transform-origin:155px 241px }
+.dragon-head { animation:tilt 4.7s ease-in-out -1s infinite reverse; transform-origin:358px 216px }
+.wing { animation:flutter 6s ease-in-out infinite; transform-origin:370px 227px }
+.bubble { animation:rise 5.7s ease-in-out infinite }
+.bubble:nth-child(2) { animation-delay:-1.2s }
+.bubble:nth-child(3) { animation-delay:-3.4s }
+.bubble:nth-child(4) { animation-delay:-4.6s }
+.stage:not(.running) svg * { animation-play-state:paused }
+@media (prefers-reduced-motion:reduce) {
+  .stage svg * { animation:none !important }
+}
+@keyframes drift {
+  0%,100% { transform:translateY(3px) rotate(.4deg) }
+  50% { transform:translateY(-8px) rotate(-.65deg) }
+}
+@keyframes ripple { 50% { transform:scaleX(.89); opacity:.56 } }
+@keyframes sway { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(5deg) } }
+@keyframes breathe { 50% { transform:scaleY(1.018) } }
+@keyframes tilt { 0%,100% { transform:rotate(-2deg) } 47%,62% { transform:rotate(4deg) } }
+@keyframes wag { 0%,100% { transform:rotate(-8deg) } 50% { transform:rotate(14deg) } }
+@keyframes blink { 0%,61%,65%,100% { transform:scaleY(1) } 63% { transform:scaleY(.11) } }
+@keyframes flutter { 0%,35%,55%,75%,100% { transform:rotate(0) } 45%,65% { transform:rotate(-23deg) } }
+@keyframes rise { 0% { transform:translateY(25px); opacity:0 } 25%,67% { opacity:.96 } 100% { transform:translateY(-29px); opacity:0 } }

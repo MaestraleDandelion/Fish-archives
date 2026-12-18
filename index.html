@@ -103,9 +103,9 @@
   </style>
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/mobile.css">
-  <link rel="stylesheet" href="assets/closure/theme.css">
-  <link rel="stylesheet" href="assets/deep/archive.css">
-  <script type="module" src="assets/closure/companion.js"></script>
+  <link rel="stylesheet" href="assets/deep/base.css">
+  <link rel="stylesheet" href="assets/deep/archive.css?v=1.1">
+  <script type="module" src="assets/companion/companion.js"></script>
 </head>
 <body>
   <div id="app"><div class="opening" role="status">正在打开鱼鱼档案库…</div></div>
@@ -125,7 +125,7 @@
   </script>
 
   <!-- 本地预览和发布时由 更新搜索索引.ps1 生成。 -->
-  <script src="assets/search-pages.js"></script>
+  <script src="assets/search-pages.js?v=1.1"></script>
 
   <script>
     // GitHub Pages 给每个文件都设了 10 分钟缓存，改完内容刷新会看到旧版。
@@ -157,7 +157,7 @@
       <section class="discover"><h2>随机翻一条</h2>
         <div class="sea">
           <div class="pick" aria-live="polite"><p class="category"></p><p><strong></strong></p><blockquote><p></p></blockquote></div>
-          <div class="water"><closure-companion></closure-companion></div>
+          <div class="water"><archive-companion></archive-companion></div>
           <div class="card-actions"><a class="readpick">读这一条</a><button type="button" class="another">换一条</button></div>
         </div>
       </section>
