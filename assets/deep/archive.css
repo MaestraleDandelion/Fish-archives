@@ -124,6 +124,12 @@ body:not(.close) .sidebar-toggle:after { content:"收起侧栏"; position:absolu
 .turn > :is(h3,h4):first-child { margin:0; font-size:1.04em; display:flex; align-items:center; gap:9px }
 .turn > :is(h3,h4):first-child::before { content:""; width:10px; height:10px; transform:rotate(45deg); background:#9277af }
 .turn.question > :first-child::before { background:#228ba1; border-radius:50% }
+.turn[data-voice] > :first-child::before { content:none }
+.turn[data-voice] > :first-child > svg { width:34px; height:34px; flex:none }
+.turn[data-voice=cat] { --voice:#704596 }
+.turn[data-voice=fish] { --voice:#1b6087 }
+.turn[data-voice=dragon] { --voice:#514a9b }
+.turn[data-voice] > :is(h3,h4):first-child :is(a,span) { color:var(--voice) }
 .turn > :last-child { margin-bottom:0 }
 .markdown-section:not(.archive-home-page) img { border-radius:7px }
 .markdown-section a { color:#116181 }

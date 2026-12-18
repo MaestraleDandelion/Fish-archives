@@ -5,31 +5,65 @@
   color:#d1e6ee;
   line-height:1.4;
 }
+[hidden] { display:none !important }
+button {
+  font:inherit; border:0; background:none; color:inherit;
+  cursor:pointer; touch-action:manipulation; border-radius:10px;
+  padding:0; min-height:44px;
+}
+button:focus-visible { outline:2px solid #9af3e9; outline-offset:1px }
 .stage {
-  display:block;
-  width:100%;
-  height:var(--actor-height, 300px);
-  cursor:pointer;
-  background:none;
-  border:none;
-  padding:0;
-  border-radius:12px;
-  touch-action:manipulation;
+  position:relative;
+  width:min(100%,calc(var(--actor-height,300px) * 1.61345));
+  aspect-ratio:768 / 476;
+  margin:auto;
 }
-.stage svg { display:block; width:100%; height:100%; overflow:visible }
-.stage:focus-visible { outline:2px solid #a7fefa; outline-offset:2px }
-.message:not(:empty) {
-  margin:6px auto 2px;
-  padding:7px 12px;
-  border-radius:13px;
-  width:fit-content;
-  background:#e6f7fb;
-  color:var(--ink);
-  font-size:14px;
-  line-height:1.55;
-  text-align:left;
-  overflow-wrap:anywhere;
+.stage svg { display:block; width:100%; height:100%; overflow:visible; pointer-events:none }
+/* 角色的触摸范围跟随画布缩放。小屏上三个相邻目标仍各有 44px。 */
+.stage button { position:absolute }
+[data-actor="fish"] { inset:46% 1% 9% 1% }
+[data-actor="fish"]::before { content:""; position:absolute; right:0; bottom:85%; width:21%; height:60% }
+.friends {
+  position:absolute; inset:0 auto 0 33%;
+  width:max(51%,132px); transform:translateX(-50%); pointer-events:none;
 }
+.friends button { pointer-events:auto; width:33.333%; top:27%; height:22%; border-radius:10px }
+[data-actor="cat"] { left:0 }
+.friends [data-actor="keeper"] { left:33.333%; top:5%; height:58% }
+[data-actor="keeper"]::before { content:""; position:absolute; inset:0 -16% 58% }
+[data-actor="dragon"] { right:0 }
+.stage:is([data-speaker=cat],:has([data-actor=cat]:hover)) .cat-head,
+.stage:is([data-speaker=dragon],:has([data-actor=dragon]:hover)) .dragon-head,
+.stage:is([data-speaker=keeper],:has([data-actor=keeper]:hover)) .head,
+.stage:is([data-speaker=fish],:has([data-actor=fish]:hover)) .fin {
+  filter:drop-shadow(0 0 7px #8df3f3aa);
+}
+.cue,.speaker,.controls,.play { display:flex; align-items:center; gap:8px }
+.cue { justify-content:center; flex-wrap:wrap; gap:0 12px; font-size:13px; color:#c0dbe9; margin:0 -8px -6px }
+.play { color:#9af3e9; font-weight:600; gap:5px; padding:0 4px }
+.play svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+.message {
+  --tone:#155374; --paper:#e2f3ff; --tip:50%;
+  position:relative; margin-top:10px; padding:10px 14px 0; scroll-margin-block:8px;
+  background:var(--paper); color:#172f46; border-radius:14px;
+  font-size:15px; line-height:1.6; overflow-wrap:anywhere;
+}
+.message::before { content:""; position:absolute; left:var(--tip); top:-5px; width:12px; height:12px; transform:rotate(45deg); background:inherit }
+.message[data-speaker="cat"] { --tone:#67408b; --paper:#f4ecff; --tip:22% }
+.message[data-speaker="dragon"] { --tone:#504297; --paper:#eceefe; --tip:47% }
+.message[data-speaker="keeper"] { --tone:#884b21; --paper:#fff3df; --tip:33% }
+.message button:focus-visible { outline-color:var(--tone) }
+.speaker { padding-right:25px; font-size:14px; line-height:1.35; color:var(--tone) }
+.speaker svg { width:30px; height:30px; flex:none }
+.speaker strong { flex:none }
+.speaker small { font-size:12px }
+.dismiss { position:absolute; right:0; top:1px; font-size:22px; width:44px; color:var(--tone) }
+.message p { margin:5px 0 0; min-height:3.2em }
+.controls { color:var(--tone); font-size:13px; justify-content:space-between }
+.controls button { font-weight:650; min-width:60px }
+.open-play { text-align:left }
+.next::after { content:" ›"; font-size:16px }
+button:not([data-actor]):hover { text-decoration:underline; text-underline-offset:3px }
 
 /* 原点使用画布上的关节位置。造型只替换静态图层，头、身体和书不重建。 */
 .float { animation:drift 5.6s ease-in-out infinite; transform-origin:375px 345px }

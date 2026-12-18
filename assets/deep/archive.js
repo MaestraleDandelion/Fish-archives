@@ -131,12 +131,34 @@
   }
 
   function dialogue(article) {
-    // 同时支持折叠的逐轮原文和以三级标题记录轮次的独立对话页。
-    for (const h of article.querySelectorAll('h3,h4')) {
+    // 补记中也有不带轮次的「我 / Gemini」。仅将相邻同级的问答认作对话。
+    const roles = {DeepSeek:'fish', Gemini:'cat', ChatGPT:'dragon', GPT:'dragon'};
+    const headings = [...article.querySelectorAll('h2,h3,h4')];
+    const paired = new Set();
+    headings.forEach((h, i) => {
+      const reply = headings[i + 1];
+      if (heading(h) === '我' && reply?.tagName === h.tagName && reply.parentElement === h.parentElement &&
+          (roles[heading(reply)] || heading(reply) === 'Claude')) {
+        paired.add(h);
+        paired.add(reply);
+      }
+    });
+    for (const h of headings) {
+      if (h.tagName === 'H2') continue;
       const label = heading(h);
-      const match = /^(我|Gemini|ChatGPT|Claude|DeepSeek)(?:（第\s*\d+\s*轮）)?$/.exec(label);
-      if (!match || (!h.closest('details') && !label.includes('轮'))) continue;
+      const match = /^(我|Gemini|ChatGPT|GPT|Claude|DeepSeek)(?:（第\s*\d+\s*轮）)?$/.exec(label);
+      if (!match || (!paired.has(h) && !h.closest('details') && !label.includes('轮'))) continue;
       const block = node('section', 'turn' + (match[1] === '我' ? ' question' : ''));
+      const role = roles[match[1]];
+      if (role) {
+        block.dataset.voice = role;
+        const avatar = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        avatar.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS(avatar.namespaceURI, 'use');
+        use.setAttribute('href', 'assets/companion/faces.svg#' + role);
+        avatar.append(use);
+        h.prepend(avatar);
+      }
       h.before(block);
       block.append(h);
       while (block.nextElementSibling) {
